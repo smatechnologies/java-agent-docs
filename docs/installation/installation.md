@@ -25,7 +25,7 @@ The following software must be present on the Windows machine before installatio
 |---|---|
 | Operating system | Any supported version of Windows |
 | .NET Framework | Version 4.0 or later |
-| Java Runtime Environment | A functional JRE must be installed separately — the Oracle JRE is no longer included in the installation package |
+| Java Runtime Environment | Included — the installation package contains the **Embedded Java Runtime Engine** (Java 8), which the agent service runs on |
 
 ## New installation
 
@@ -50,10 +50,17 @@ To install the Java Agent, complete the following steps:
 7. Select **Install**. The component installer opens and the **Welcome** step displays.
 8. Select **Next**. The **Destination Folder** step displays.
 9. Accept the default installation path or enter a new location, then select **Next**. The **Select Path for Output Files** step displays.
-10. Accept the default output path or enter a new location, then select **Next**. The **Setup Type** step displays.
-11. Select **Complete** or **Custom**, then select **Next**. The **Ready to Install the Program** step displays.
-12. Select **Install** to begin copying files.
-13. Select **Finish** on the **InstallShield Wizard Completed** step.
+10. Accept the default output path or enter a new location, then select **Next**. The **Configure Ports** step displays.
+11. Accept the default port numbers or enter new values in the **SAM Port Number** and **JORS Port Number** fields, then select **Next**. The **Setup Type** step displays.
+12. Select **Complete** or **Custom**, then select **Next**. The **Ready to Install the Program** step displays.
+13. Select **Install** to begin copying files.
+14. Select **Finish** on the **InstallShield Wizard Completed** step.
+
+The Java Agent is installed and registered as a Windows service.
+
+:::note
+On the **Configure Ports** step, the **SAM Port Number** defaults to `17100` and the **JORS Port Number** defaults to `17110`. Each value must be between 1 and 65535, and the two values must be different. The installer writes them to the `SocketNumberToSAM` and `JORSSocket` settings in `Agent.config`.
+:::
 
 :::note
 The installer writes a log file named `SMA_OpCon_Agent_for_Java_<CPU>_Install.log` to the Windows directory. Consult this file if you suspect installation problems.
@@ -117,13 +124,13 @@ To configure the Java advanced settings, complete the following steps:
 
 To start communication with the agent, complete the following steps:
 
-1. Right-select the graphic in the **Communication Status** frame to open the menu.
+1. Open the shortcut menu on the graphic in the **Communication Status** frame.
 2. Select **Start Communication**.
 3. Select **X** next to the **Machines** tab to close it.
 
 ## Upgrade installation
 
-To upgrade the Java Agent, install the new package into the same directory as the previous installation. The installer preserves your existing configuration files automatically.
+To upgrade the Java Agent, install the new package into the same directory as the previous installation. The installer preserves your existing configuration files automatically. On the **Configure Ports** step, the installer shows the `SocketNumberToSAM` and `JORSSocket` values from your existing `Agent.config` file.
 
 ## Silent mode
 
@@ -138,7 +145,7 @@ Yes. Select **SMA OpCon Agent for Java x86** during component selection. For 64-
 The installer preserves your existing configuration files automatically when you install into the same directory as the previous installation.
 
 **What Java Runtime Environment do I need?**
-You must install a functional JRE before running the Java Agent installer. The Oracle JRE is no longer bundled and must be installed separately.
+None. The installation package includes the **Embedded Java Runtime Engine** (Java 8), and the agent service runs on it. To run a job on a different JVM, define an alternate JVM in the job definition. For more information, refer to [Running Java classes](../operations/java-classes.md).
 
 **Where is the installation log file written?**
 The installer writes `SMA_OpCon_Agent_for_Java_<CPU>_Install.log` to the Windows directory. Review this file if the installation does not complete successfully.
@@ -150,3 +157,8 @@ The installer writes `SMA_OpCon_Agent_for_Java_<CPU>_Install.log` to the Windows
 **Socket number** — The TCP/IP port number used for communication between the Java Agent and OpCon's SMANetCom component. The value in `Agent.config` must match the socket number on the machine record in OpCon.
 
 **JORS (Job Output Retrieval System)** — The OpCon mechanism for capturing and retrieving job output logs from agent jobs. Requires the `JORSSocket` port to be open between the agent machine and the OpCon server.
+
+## Related topics
+
+- [Java Agent configuration file](../administration/configuration-file.md)
+- [Managing software libraries](../operations/managing-software-libraries.md)
