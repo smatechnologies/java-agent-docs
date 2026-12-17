@@ -84,22 +84,22 @@ The table contains settings for configuring JORS for job output retrieval.
 
 | [JORS Settings] | Default | Description |
 |--- |--- |--- |
-| JORSSocket | 18110 | Defines the socket number through which the JORS service and the agent communicate. The Job Output Retrieval System (JORS) uses this socket. This number must match the JORS Port Number defined in the Enterprise Manager under the Advanced Machine Settings in the Communication Settings category. If there are multiple agents installed on one machine, each agent's JORS service must have a unique port. For an up-to-date list of unused ports, refer to the Internet Assigned Numbers Authority at www.iana.org. |
+| JORSSocket | 17110 | Defines the socket number through which the JORS service and the agent communicate. The Job Output Retrieval System (JORS) uses this socket. This number must match the JORS Port Number defined in the Enterprise Manager under the Advanced Machine Settings in the Communication Settings category. If there are multiple agents installed on one machine, each agent's JORS service must have a unique port. For an up-to-date list of unused ports, refer to the Internet Assigned Numbers Authority at www.iana.org. |
 
 :::note
 The JORSSocket number needs to be set in both the `Agent.config` and the advanced machine setting in the Enterprise Manager. For more information on modifying the JORS port number, refer to Set JORS Port Number for the Machine in the Enterprise Manager online help.
 :::
 
-## Application connector settings
+## Application connection settings
 
-This table contains the application connector settings for the Java Agent.
+This table contains the application connection settings for the Java Agent.
 
-| [Application Connector Settings] | Default | Description |
+| [Application Connection Settings] | Default | Description |
 |--- |--- |--- |
 | ConnectorName | Java Agent | The name of the agent. This value does not need to be changed. |
 | LibrariesInFile | N | Defines if the information about the libraries to be loaded into the Java Agent class path is defined in a file or available in the libraries directory. Values: `Y` or `N`. |
 | LibrariesFileName | Blank | Defines the full path and name of the file that contains the information about the libraries to be loaded into the Java Agent class path. Required if `LibrariesInFile` is set to `Y`. |
-| LibrariesDirectory | Libraries | The name of the directory where the libraries to be loaded into the Java Agent class path are located. Enter only the directory name — it is appended to the root installation directory. Required if `LibrariesInFile` is set to `N`. |
+| LibrariesDirectory | Libraries | The name of the directory where the libraries to be loaded into the Java Agent class path are located. Enter only the directory name. The agent looks for this directory in its data directory, the same directory that holds its `log` and `JobOutput` folders, and creates it at startup if it does not exist. Required if `LibrariesInFile` is set to `N`. |
 | JobStatusCheckInterval | 5 | The time in seconds to wait between status checks to determine if a job has completed processing. |
 | JobStatusCheckInitialPollDelay | 5 | The time in seconds to wait before the initial status check to determine if a job has completed processing. |
 
@@ -154,7 +154,7 @@ LibrariesInFile=N
 
 LibrariesFileName=
 
-LibrariesDirectory=libraries
+LibrariesDirectory=Libraries
 
 JobStatusCheckInterval=5
 
@@ -184,3 +184,9 @@ Setting `MaximumNumberOfJobs` to `0` prevents the agent from processing any jobs
 **JORS (Job Output Retrieval System)** — The OpCon mechanism for retrieving standard output and error logs from agent jobs after they complete. The `JORSSocket` port must be open between the agent and the OpCon server.
 
 **CaptureJobOutput** — The `Agent.config` setting that controls whether job output files are written to the `JobOutput` subdirectory. Must be `TRUE` for the View Job Output feature to work.
+
+## Related topics
+
+- [Java Agent installation](../installation/installation.md)
+- [Managing software libraries](../operations/managing-software-libraries.md)
+- [Java Agent machine messages](../reference/machine-messages.md)
