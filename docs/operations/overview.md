@@ -12,10 +12,11 @@ tags:
 
 ## What is it?
 
-This section covers how to define and run jobs through the Java Agent. It includes running Java classes (named methods and main methods), running scripts and executables, and managing the library files the agent needs to run Java classes.
+This section covers how to define and run jobs through the Java Agent. It includes running Java classes (named methods and main methods), running JAR files, running scripts and executables, and managing the library files the agent needs to run Java classes.
 
 - Use the Java classes page when defining OpCon jobs that call Java class methods or main methods
 - Use the scripts and executables page when defining OpCon jobs that run `.exe`, `.com`, `.bat`, or `.sh` files through the agent
+- Use the JAR files page when defining OpCon jobs that run a packaged JAR file
 - Use the managing software libraries page when adding or updating the `.jar` files the agent needs for class-based jobs
 
 ## In this section
@@ -24,4 +25,5 @@ This section covers how to define and run jobs through the Java Agent. It includ
 |---|---|
 | [Java classes](./java-classes.md) | How the agent runs Java classes using named methods or the default main method, including parameter passing with type identifiers |
 | [Scripts and executables](./scripts-executables.md) | How the agent runs scripts and executable files, supported file types, parameter passing, and Windows argument limits |
+| [JAR files](./jar-files.md) | How the agent runs JAR files with the JAR operation, including the job definition fields and file name patterns |
 | [Managing software libraries](./managing-software-libraries.md) | How to add `.jar` files to the agent class path using the library directory or library file approach |

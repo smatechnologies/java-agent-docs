@@ -59,6 +59,7 @@ The Java Agent is an OpCon agent that allows OpCon to schedule Java classes and 
 
 - [Java classes](./operations/java-classes.md)
 - [Scripts and executables](./operations/scripts-executables.md)
+- [JAR files](./operations/jar-files.md)
 - [Managing software libraries](./operations/managing-software-libraries.md)
 
 </div>

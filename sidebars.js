@@ -38,6 +38,7 @@ module.exports = {
       items: [
         'operations/java-classes',
         'operations/scripts-executables',
+        'operations/jar-files',
         'operations/managing-software-libraries',
       ],
     },
