@@ -41,7 +41,7 @@ check does that.
 Rewritten by each weekly full check: doc-impacting changes on `master` that no release
 contains yet. Early warning for writers, not documentation.
 
-*None recorded yet.*
+- 2026-12-17: none. `master` is at the 21.0.0 tag; no unreleased commits.
 
 ## Delta history
 
@@ -54,10 +54,18 @@ changed and the tickets behind them, and the tickets judged to have no doc impac
 
 What the released product has that no page documents yet. Rewritten by each coverage check (weekly full check, or `--backfill`).
 
-_No coverage check has run yet._
+- **2026-12-17 at 21.0.0:** 44 items inventoried, 31 covered, 8 written this run, 5 still missing.
+- Written: JAR operation (new page `operations/jar-files.md`), JAR job fields and file name patterns, JVM Arguments, Environment Variables, Alternate JVM (`operations/java-classes.md`), job return codes, agent log file name and location (`reference/machine-messages.md`), Embedded Java Runtime Engine (`installation/installation.md`).
+- Still missing:
+  - Data directory location (`SMACommon.ini` `[Output Settings]` `RootPathForOutputFiles`, set by the installer's output-files step) — `administration/configuration-file.md`
+  - Trace log `AgentTrace_<yyyy-MM-dd>.<n>.log` (what writes to it is in the shared agent framework, not in this source) — `reference/machine-messages.md`
+  - Windows service log (`<install dir>\Log`, prefix `service`) — `installation/installation.md`
+  - FileMon utility installed with the agent (purpose not shown in source) — `installation/installation.md`
+  - `JAVA_JVM_ARGS` and `JAVA_ENV_VARS` global property definitions (named in the 17.0.0 release notes; the agent strips the prefix, but the value format is set by Enterprise Manager) — `operations/java-classes.md`
+- Not gaps: the `UseRootForData` startup argument (the service never passes it); the User and exit-condition job fields (the agent does not read them).
 
 ## Full-check history
 
 Newest first. One line per weekly full check, even when nothing was wrong.
 
-*None yet.*
+- 2026-12-17 at 21.0.0: 14 pages checked, 7 corrected.
