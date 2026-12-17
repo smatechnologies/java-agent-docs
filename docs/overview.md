@@ -36,7 +36,7 @@ Parameters can be passed to Java class methods and to scripts or executables. Pa
 
 ## Class path and library management
 
-For the Java Agent to run a Java class, the required library files (`.jar` files) must be loaded into the agent's class path before the job runs. The agent loads these libraries at startup from either a configured library directory or a file listing library paths. The agent monitors both sources for changes and automatically updates the class path when new libraries are added.
+For the Java Agent to run a Java class, the required library files (`.jar` files) must be loaded into the agent's class path before the job runs. The agent loads these libraries at startup from either a configured library directory or a file listing library paths. The agent reads the library directory or library file only when it starts, so you restart the agent after you add a library.
 
 ## FAQs
 
@@ -66,3 +66,11 @@ The agent logs a `Library file <jar file name> not found` message during startup
 **Named method** — A specific method within a Java class, identified by name, that the agent calls instead of the default `main` method. Parameters are passed using typed identifiers (`STRING`, `INTEGER`, `LONG`, `BOOLEAN`).
 
 **Agent.config** — The configuration file for the Java Agent. It controls network settings, job limits, library paths, debug options, and JORS settings.
+
+## Related topics
+
+- [Java Agent installation](./installation/installation.md)
+- [Java Agent configuration file](./administration/configuration-file.md)
+- [Running Java classes](./operations/java-classes.md)
+- [Running JAR files](./operations/jar-files.md)
+- [Managing software libraries](./operations/managing-software-libraries.md)

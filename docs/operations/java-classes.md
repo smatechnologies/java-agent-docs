@@ -34,8 +34,8 @@ package com.sma.test;
 
 public class execution {
 
-public void execute(String name, String surname, int age, boolean male){
-
+public int execute(String name, String surname, int age, boolean male){
+return 0;
 }
 }
 ```
@@ -54,6 +54,8 @@ The Java Agent would run the method mapping the parameters according to the iden
 ```java
 com.sma.test.execution.execute("John", "Simpson", 35, true);
 ```
+
+The method runs within a thread of the Java Agent JVM. The integer value that the method returns becomes the return code of the OpCon job. If the agent cannot find the class or the method, the job finishes with return code `1`.
 
 ## Main method
 
@@ -89,6 +91,22 @@ The Java Agent would run the main method passing the parameters as follows:
 com.sma.test.execution "John" "Simpson" -age 35 -male True
 ```
 
+The main method runs in a separate JVM that the agent starts with the agent's class path. The exit code of that JVM becomes the return code of the OpCon job.
+
+## JVM arguments, environment variables, and alternate JVM
+
+The Java job definition in the Enterprise Manager includes the **JVM Arguments** tab, the **Environment Variables** tab, and the **Alternate JVM** field. The agent applies them only to runs that start a separate JVM or process.
+
+| Definition | Applies to | Description |
+|--- |--- |--- |
+| **JVM Arguments** | Main method classes and JAR files | Arguments that the agent passes to the separate JVM before the class name or the `-jar` option. |
+| **Environment Variables** | Main method classes, JAR files, scripts, and executables | Operating system environment variables, defined as `name=value`, that the agent sets for the separate process. |
+| **Alternate JVM** | Main method classes and JAR files | The full path to the binary (`bin`) directory of another JVM. The agent runs `javaw.exe` from this directory instead of from the JVM that the agent itself runs on. |
+
+Named method runs take place inside the Java Agent JVM, so the agent does not apply JVM arguments, environment variables, or an alternate JVM to them.
+
+For Class and JAR operations, the job output starts with the JVM arguments and environment variables defined for the job.
+
 ## FAQs
 
 **What is the difference between a named method and the main method?**
@@ -115,3 +133,10 @@ The agent logs an error message: `Method <name> not found in class <name>` or `C
 **Type identifier** — A keyword (`STRING`, `INTEGER`, `LONG`, `BOOLEAN`) used in the OpCon job definition to specify the Java type for a parameter value. The agent casts the value to this type before passing it to the method.
 
 **Class path** — The list of directories and `.jar` files that the JVM searches when loading Java classes. All required libraries must be in the class path before a job runs.
+
+## Related topics
+
+- [Running JAR files](./jar-files.md)
+- [Running scripts and executables](./scripts-executables.md)
+- [Managing software libraries](./managing-software-libraries.md)
+- [Java Agent machine messages](../reference/machine-messages.md)
